@@ -157,7 +157,7 @@ static int mtk_rpmsg_send(struct rpmsg_endpoint *ept, const void *data, int len)
 	return mtk_subdev->ops->ccd_send(mtk_subdev, mept, data, len, 0);
 }
 
-static int mtk_rpmsg_trysend(struct rpmsg_endpoint *ept, void *data, int len)
+static int mtk_rpmsg_trysend(struct rpmsg_endpoint *ept, const void *data, int len)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev =
 		to_mtk_rpmsg_endpoint(ept)->mtk_subdev;
