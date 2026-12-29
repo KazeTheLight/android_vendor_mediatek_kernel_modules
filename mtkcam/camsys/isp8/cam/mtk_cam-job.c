@@ -86,7 +86,7 @@ static int subdev_set_fmt(struct v4l2_subdev *sd, int pad,
 	fmt.which = V4L2_SUBDEV_FORMAT_ACTIVE;
 	fmt.pad = pad;
 	fmt.format = *format;
-	ret = v4l2_subdev_call(sd, pad, set_fmt, NULL, &fmt);
+	ret = v4l2_subdev_call(sd, pad, set_fmt, NULL, NULL, &fmt);
 
 	pr_info("%s: %s:pad(%d) %dx%d 0x%x",
 			__func__, sd->entity.name, pad,

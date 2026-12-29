@@ -1725,6 +1725,7 @@ static inline void log_raw_subdev_selection(struct v4l2_subdev *sd,
 }
 
 static int mtk_raw_set_fmt(struct v4l2_subdev *sd,
+			   const struct v4l2_subdev_client_info *ci,
 			   struct v4l2_subdev_state *state,
 			   struct v4l2_subdev_format *fmt)
 {
@@ -1791,6 +1792,7 @@ static int adjust_crop(struct v4l2_rect *r, const struct v4l2_rect *sink)
 }
 
 static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
+					  const struct v4l2_subdev_client_info *ci,
 					  struct v4l2_subdev_state *state,
 					  struct v4l2_subdev_selection *sel)
 {
@@ -1826,6 +1828,7 @@ static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 }
 
 static int mtk_raw_get_pad_selection(struct v4l2_subdev *sd,
+					  const struct v4l2_subdev_client_info *ci,
 					  struct v4l2_subdev_state *state,
 					  struct v4l2_subdev_selection *sel)
 {

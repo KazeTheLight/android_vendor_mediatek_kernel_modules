@@ -9166,7 +9166,7 @@ static void v4l2subdev_set_fmt_hook(void *data,
 	pr_debug("%s entity_name:%s req_fd:%d\n", __func__, entity.name,
 		format->reserved[0]);
 
-	retval = v4l2_subdev_call(sd, pad, set_fmt, state, format);
+	retval = v4l2_subdev_call(sd, pad, set_fmt, NULL, state, format);
 	*ret = (retval < 0) ? retval : 1;
 	pr_debug("%s *ret:%d\n", __func__, *ret);
 }
@@ -9177,7 +9177,7 @@ static void v4l2subdev_set_selection_hook(void *data,
 {
 	int retval = 0;
 
-	retval = v4l2_subdev_call(sd, pad, set_selection, state, sel);
+	retval = v4l2_subdev_call(sd, pad, set_selection, NULL, state, sel);
 	*ret = (retval < 0) ? retval : 1;
 }
 

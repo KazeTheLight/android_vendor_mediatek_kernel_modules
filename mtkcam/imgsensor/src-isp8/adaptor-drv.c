@@ -663,6 +663,7 @@ static int imgsensor_enum_frame_interval(struct v4l2_subdev *sd,
 }
 
 static int imgsensor_get_selection(struct v4l2_subdev *sd,
+		const struct v4l2_subdev_client_info *ci,
 		struct v4l2_subdev_state *state,
 		struct v4l2_subdev_selection *sel)
 {
@@ -724,6 +725,7 @@ static int imgsensor_get_pad_format(struct v4l2_subdev *sd,
 }
 
 static int imgsensor_set_pad_format(struct v4l2_subdev *sd,
+				 const struct v4l2_subdev_client_info *ci,
 				 struct v4l2_subdev_state *state,
 				 struct v4l2_subdev_format *fmt)
 {

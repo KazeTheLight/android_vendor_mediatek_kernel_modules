@@ -3423,7 +3423,7 @@ static void mtk_cam_seamless_switch_work(struct work_struct *work)
 	fmt.which = V4L2_SUBDEV_FORMAT_ACTIVE;
 	fmt.pad = 0;
 	fmt.format = s_data->seninf_fmt.format;
-	ret = v4l2_subdev_call(ctx->sensor, pad, set_fmt, NULL, &fmt);
+	ret = v4l2_subdev_call(ctx->sensor, pad, set_fmt, NULL, NULL, &fmt);
 	dev_dbg(cam->dev,
 		"%s:ctx(%d):sd(%s):%s:seq(%d): apply sensor fmt, pad:%d set format w/h/code %d/%d/0x%x\n",
 		__func__, ctx->stream_id, ctx->sensor->name, debug_str, s_data->frame_seq_no,
@@ -3454,7 +3454,7 @@ static void mtk_cam_seamless_switch_work(struct work_struct *work)
 	fmt.pad = PAD_SINK;
 	fmt.format = s_data->seninf_fmt.format;
 	ret = v4l2_subdev_call(ctx->pipe->res_config.seninf,
-			       pad, set_fmt, NULL, &fmt);
+			       pad, set_fmt, NULL, NULL, &fmt);
 	dev_dbg(cam->dev,
 		"%s:ctx(%d):sd(%s):%s:seq(%d): apply seninf fmt, pad:%d set format w/h/code %d/%d/0x%x\n",
 		__func__, ctx->stream_id, ctx->pipe->res_config.seninf->name,
@@ -3468,7 +3468,7 @@ static void mtk_cam_seamless_switch_work(struct work_struct *work)
 	fmt.pad = PAD_SRC_RAW0;
 	fmt.format = s_data->seninf_fmt.format;
 	ret = v4l2_subdev_call(ctx->pipe->res_config.seninf,
-			       pad, set_fmt, NULL, &fmt);
+			       pad, set_fmt, NULL, NULL, &fmt);
 	dev_dbg(cam->dev,
 		"%s:ctx(%d):sd(%s):%s:seq(%d): apply seninf fmt, pad:%d set format w/h/code %d/%d/0x%x\n",
 		__func__, ctx->stream_id, ctx->pipe->res_config.seninf->name,

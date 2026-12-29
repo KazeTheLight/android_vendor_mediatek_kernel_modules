@@ -991,6 +991,7 @@ static int mtk_cam_seninf_init_cfg(struct v4l2_subdev *sd,
 }
 
 static int mtk_cam_seninf_set_fmt(struct v4l2_subdev *sd,
+				  const struct v4l2_subdev_client_info *ci,
 				  struct v4l2_subdev_state *state,
 			  struct v4l2_subdev_format *fmt)
 {
