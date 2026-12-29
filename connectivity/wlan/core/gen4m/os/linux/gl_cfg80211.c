@@ -7558,12 +7558,12 @@ void mtk_cfg_del_intf_link(struct wiphy *wiphy,
 	(KERNEL_VERSION(6, 1, 0) <= CFG80211_VERSION_CODE)
 int mtk_cfg_add_key(struct wiphy *wiphy,
 		    CFG80211_WDEV_PARAM, int link_id, u8 key_index,
-		    bool pairwise, const u8 *mac_addr,
+		    CFG80211_KEY_TYPE_ARG, const u8 *mac_addr,
 		    struct key_params *params)
 #else
 int mtk_cfg_add_key(struct wiphy *wiphy,
 		    CFG80211_WDEV_PARAM, u8 key_index,
-		    bool pairwise, const u8 *mac_addr,
+		    CFG80211_KEY_TYPE_ARG, const u8 *mac_addr,
 		    struct key_params *params)
 #endif
 {
@@ -7586,12 +7586,12 @@ CFG80211_WDEV_TO_NDEV
 #if CFG_ENABLE_WIFI_DIRECT && CFG_ENABLE_WIFI_DIRECT_CFG_80211
 	if (mtk_IsP2PNetDevice(prGlueInfo, ndev) > 0) {
 		return mtk_p2p_cfg80211_add_key(wiphy, ndev, i4LinkId,
-			key_index, pairwise, mac_addr, params);
+			key_index, CFG80211_KEY_IS_PAIRWISE, mac_addr, params);
 	}
 #endif
 	/* STA Mode */
 	return mtk_cfg80211_add_key(wiphy, ndev, i4LinkId, key_index,
-				    pairwise,
+				    CFG80211_KEY_IS_PAIRWISE,
 				    mac_addr, params);
 }
 
@@ -7599,12 +7599,12 @@ CFG80211_WDEV_TO_NDEV
 	(KERNEL_VERSION(6, 1, 0) <= CFG80211_VERSION_CODE)
 int mtk_cfg_get_key(struct wiphy *wiphy,
 		    CFG80211_WDEV_PARAM, int link_id, u8 key_index,
-		    bool pairwise, const u8 *mac_addr, void *cookie,
+		    CFG80211_KEY_TYPE_ARG, const u8 *mac_addr, void *cookie,
 		    void (*callback)(void *cookie, struct key_params *))
 #else
 int mtk_cfg_get_key(struct wiphy *wiphy,
 		    CFG80211_WDEV_PARAM, u8 key_index,
-		    bool pairwise, const u8 *mac_addr, void *cookie,
+		    CFG80211_KEY_TYPE_ARG, const u8 *mac_addr, void *cookie,
 		    void (*callback)(void *cookie, struct key_params *))
 #endif
 {
@@ -7627,23 +7627,23 @@ CFG80211_WDEV_TO_NDEV
 #if CFG_ENABLE_WIFI_DIRECT && CFG_ENABLE_WIFI_DIRECT_CFG_80211
 	if (mtk_IsP2PNetDevice(prGlueInfo, ndev) > 0) {
 		return mtk_p2p_cfg80211_get_key(wiphy, ndev, i4LinkId,
-			key_index, pairwise, mac_addr, cookie, callback);
+			key_index, CFG80211_KEY_IS_PAIRWISE, mac_addr, cookie, callback);
 	}
 #endif
 	/* STA Mode */
 	return mtk_cfg80211_get_key(wiphy, ndev, i4LinkId, key_index,
-				    pairwise, mac_addr, cookie, callback);
+				    CFG80211_KEY_IS_PAIRWISE, mac_addr, cookie, callback);
 }
 
 #if (CFG_ADVANCED_80211_MLO == 1) || \
 	(KERNEL_VERSION(6, 1, 0) <= CFG80211_VERSION_CODE)
 int mtk_cfg_del_key(struct wiphy *wiphy,
 		    CFG80211_WDEV_PARAM, int link_id, u8 key_index,
-		    bool pairwise, const u8 *mac_addr)
+		    CFG80211_KEY_TYPE_ARG, const u8 *mac_addr)
 #else
 int mtk_cfg_del_key(struct wiphy *wiphy,
 		    CFG80211_WDEV_PARAM, u8 key_index,
-		    bool pairwise, const u8 *mac_addr)
+		    CFG80211_KEY_TYPE_ARG, const u8 *mac_addr)
 #endif
 {
 CFG80211_WDEV_TO_NDEV
@@ -7665,12 +7665,12 @@ CFG80211_WDEV_TO_NDEV
 #if CFG_ENABLE_WIFI_DIRECT && CFG_ENABLE_WIFI_DIRECT_CFG_80211
 	if (mtk_IsP2PNetDevice(prGlueInfo, ndev) > 0) {
 		return mtk_p2p_cfg80211_del_key(wiphy, ndev, i4LinkId,
-			key_index, pairwise, mac_addr);
+			key_index, CFG80211_KEY_IS_PAIRWISE, mac_addr);
 	}
 #endif
 	/* STA Mode */
 	return mtk_cfg80211_del_key(wiphy, ndev, i4LinkId, key_index,
-				    pairwise, mac_addr);
+				    CFG80211_KEY_IS_PAIRWISE, mac_addr);
 }
 
 #if (CFG_ADVANCED_80211_MLO == 1) || \
